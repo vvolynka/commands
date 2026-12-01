@@ -5,7 +5,7 @@ echo "==> packets"
 sudo xbps-install -S git make pkg-config clang rust cargo \
   libseat-devel libdisplay-info-devel libinput-devel \
   eudev-libudev-devel libgbm-devel MesaLib-devel \
-  libxkbcommon-devel libwayland-devel mesa-dri \
+  libxkbcommon-devel wayland-devel mesa-dri \
   kitty seatd dbus polkit-gnome
 
 echo "==> check rust"
