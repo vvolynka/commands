@@ -1,3 +1,6 @@
+#!/bin/bash
+mkdir -p ~/.config/fuzzel
+cat << 'EOF' > ~/.config/fuzzel/fuzzel.ini
 [main]
 font=DejaVu Sans Mono:size=12
 dpi-aware=yes
@@ -24,3 +27,4 @@ border=7aa2f7ff
 [border]
 width=2
 radius=8
+EOF
