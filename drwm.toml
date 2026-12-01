@@ -1,0 +1,42 @@
+# ~/.config/driftwm/config.toml
+
+# запускается каждой строкой через sh -c
+autostart = ["waybar", "mako", "nm-applet"]
+
+# env для всех клиентов (перекрывает дефолты driftwm)
+[env]
+TERMINAL = "kitty"
+LAUNCHER = "fuzzel"
+
+# раскладка
+[input.keyboard]
+layout = "us,ru"
+options = "grp:win_space_toggle"   # НЕ grp:alt_shift_toggle — ломает alt+shift бинды
+repeat_rate = 30
+
+# терминал и лаунчер — kitty стоит четвёртым в дефолтном списке,
+# так что проще явно через env выше, либо биндом:
+[keybindings]
+"mod+return" = "exec kitty"
+"mod+d"      = "exec fuzzel"
+
+# непрозрачный бордер для видимости фокуса
+[decorations]
+border_width = 2
+border_color = "#555555"
+border_color_focused = "#7aa2f7"
+
+# шейдерный фон (или "wallpaper" с картинкой)
+[background]
+type = "default"    # dot grid; "none" — если хочешь swaybg сверху
+
+# правила для окон — глобы и regex по app_id/title
+[[window_rules]]
+app_id  = "kitty"
+opacity = 0.95
+
+# Picture-in-Picture прибит к экрану (игнорит панораму)
+[[window_rules]]
+title            = "Picture-in-Picture"
+pinned_to_screen = true
+position         = [0, -300]
